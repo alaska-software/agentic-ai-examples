@@ -7,7 +7,7 @@
 /// <remarks>
 /// Provides:
 ///   QueryResult                - stores one SQL result set for display
-///   NorthwindQueryTool         - AbstractToolClass with the ExecuteQuery tool
+///   NorthwindQueryTool         - AbstractTool with the ExecuteQuery tool
 ///   NorthwindPersonas          - analyst persona factory
 ///   NorthwindSchemaContributor - injects the Northwind schema into the system prompt
 /// </remarks>
@@ -25,7 +25,7 @@
 
 
 // ---------------------------------------------------------------------------
-// QueryResult — stores one SQL result set for later display.
+// QueryResult - stores one SQL result set for later display.
 // Internal type; not derived from AbstractCard.
 // ---------------------------------------------------------------------------
 
@@ -34,7 +34,7 @@ CLASS QueryResult
    VAR title       // display heading (from tool input or "Query Result")
    VAR sql         // the SQL that was executed (original, before LIMIT injection)
    VAR columns     // array of column-name strings
-   VAR rows        // array of arrays — max 10 rows; each inner array = one row
+   VAR rows        // array of arrays - max 10 rows; each inner array = one row
    VAR totalRows   // number of rows collected after the LIMIT cap
 
    METHOD init()
@@ -50,7 +50,7 @@ RETURN Self
 
 
 // ---------------------------------------------------------------------------
-// NorthwindQueryTool — exposes a single ExecuteQuery tool to the LLM.
+// NorthwindQueryTool - exposes a single ExecuteQuery tool to the LLM.
 //
 // Design:
 //   - Only SELECT statements are accepted (security gate).
@@ -63,9 +63,9 @@ RETURN Self
 //     active session automatically.
 // ---------------------------------------------------------------------------
 
-CLASS NorthwindQueryTool FROM AbstractToolClass
+CLASS NorthwindQueryTool FROM AbstractTool
    EXPORTED:
-   VAR oSession    // DacSession reference — kept alive to prevent GC disconnect
+   VAR oSession    // DacSession reference - kept alive to prevent GC disconnect
    VAR results     // array of QueryResult; reset by Main() before each question
 
    CLASS METHOD onRegister()
@@ -82,7 +82,7 @@ CLASS METHOD NorthwindQueryTool:onRegister()
 
    ::addTool( "ExecuteQuery", ;
       "Execute a SQL SELECT statement against the Northwind PostgreSQL database. " + ;
-      "Use this tool for every data lookup — never estimate or recall values from memory. " + ;
+      "Use this tool for every data lookup - never estimate or recall values from memory. " + ;
       "Results are automatically limited to 10 rows; do not add a LIMIT clause yourself. " + ;
       "Only SELECT statements are accepted; any other SQL verb is rejected with an error. " + ;
       "Provide a short, descriptive title for the result table.", ;
@@ -94,7 +94,7 @@ RETURN Self
 
 
 METHOD NorthwindQueryTool:init( oSession )
-   ::AbstractToolClass:init()     // abortOnError = .F. (SQL errors fed back to LLM)
+   SUPER:init()     // abortOnError = .F. (SQL errors fed back to LLM)
    ::oSession := oSession
    ::results  := {}
 RETURN Self
@@ -218,7 +218,7 @@ RETURN oResult
 
 
 // ---------------------------------------------------------------------------
-// NorthwindPersonas — prompt contributor factories
+// NorthwindPersonas - prompt contributor factories
 // ---------------------------------------------------------------------------
 
 CLASS NorthwindPersonas
@@ -236,17 +236,17 @@ RETURN RoleGoalBackstory():create( ;
 
 
 // ---------------------------------------------------------------------------
-// NorthwindSchemaContributor — injects the Northwind schema once into the
+// NorthwindSchemaContributor - injects the Northwind schema once into the
 // system prompt so the LLM knows table and column names before writing SQL.
 //
-// A static string constant is used — no DB round-trip needed at startup.
+// A static string constant is used - no DB round-trip needed at startup.
 // The revenue calculation formula is included because it is non-obvious.
 // ---------------------------------------------------------------------------
 
 CLASS NorthwindSchemaContributor FROM PromptContributor
    EXPORTED:
    METHOD init()
-   METHOD contribution()
+   METHOD getContribution()
 ENDCLASS
 
 METHOD NorthwindSchemaContributor:init()
@@ -254,7 +254,7 @@ METHOD NorthwindSchemaContributor:init()
    ::Role := "NorthwindSchema"
 RETURN Self
 
-METHOD NorthwindSchemaContributor:contribution()
+METHOD NorthwindSchemaContributor:getContribution()
    LOCAL cSchema
 
    // IMPORTANT: column names are confirmed from information_schema.columns.
