@@ -1,7 +1,7 @@
 //////////////////////////////////////////////////////////////////////
 ///
 /// <summary>
-/// Stage 5A sample - support ticket routing using ClassifierRouter.
+/// Stage 5A sample — support ticket routing using ClassifierRouter.
 /// </summary>
 ///
 /// <remarks>
@@ -14,7 +14,7 @@
 ///
 /// Each route handler is a terminal action: it receives the AgentContext,
 /// runs, and the machine stops. There is no post-classification
-/// processing - the handler is the final step.
+/// processing — the handler is the final step.
 ///
 /// Compare with support-triage-agent.prg (Stage 5C), which classifies
 /// the same tickets but then runs additional sequential steps per path:
@@ -22,7 +22,7 @@
 /// branch. ClassifierRouter cannot express those follow-on steps,
 /// which is why Stage 5C uses an explicit FSM.
 ///
-/// Standalone - no companion common.prg required.
+/// Standalone — no companion common.prg required.
 /// Requires ANTHROPIC_API_KEY set in the environment. If not provided
 /// falls back to Alaska Software free of charge LLM-Router (requires
 /// valid Xbase++ V3 License).
@@ -41,7 +41,7 @@
 //
 // A plain AbstractCard subclass whose fields match what the LLM returns.
 // The framework introspects the field names and automatically tells the model
-// what to produce - no JSON schema is written by hand.
+// what to produce — no JSON schema is written by hand.
 // ---------------------------------------------------------------------------
 
 CLASS TicketCategory FROM AbstractCard

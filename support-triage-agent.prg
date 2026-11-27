@@ -89,7 +89,7 @@ RETURN Self
 
 /// <summary>
 /// Classify the inbound message into type, urgency, and summary.
-/// Uses the agent default LLM (SONNET, temp 0) - no :withLLM() override needed.
+/// Uses the agent default LLM (SONNET, temp 0) — no :withLLM() override needed.
 /// </summary>
 /// <param name="oCtx">agent execution context</param>
 /// <returns>TicketClassification</returns>
@@ -188,7 +188,7 @@ RETURN DraftReply():New( cBody )
 
 /// <summary>
 /// Map the ticket classification to a support queue and priority tier.
-/// Pure deterministic routing - no LLM call.
+/// Pure deterministic routing — no LLM call.
 /// </summary>
 /// <param name="oCtx">agent execution context</param>
 /// <returns>QueueAssignment</returns>

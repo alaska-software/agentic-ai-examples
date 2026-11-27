@@ -7,7 +7,7 @@
 /// lifecycle internally; the LOB developer supplies only the task,
 /// the validator, and the LLM configuration.
 ///
-/// The validator is deterministic code - SqlSyntaxError() - not an LLM.
+/// The validator is deterministic code — SqlSyntaxError() — not an LLM.
 /// When validation fails, the error text is fed back to the producer
 /// automatically so the model knows exactly what to fix on the next attempt.
 /// </summary>

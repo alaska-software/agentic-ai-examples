@@ -31,12 +31,12 @@ CLASS SqlGeneratorAgent FROM AbstractAgent
    METHOD init( oDataModel, nMaxAttempts )
    METHOD onRegister()                          // called by framework before first run
 
-   // Action methods - take the context, read/write the blackboard
+   // Action methods — take the context, read/write the blackboard
    METHOD generateSql( oCtx )
    METHOD validateSql( oCtx )
    METHOD buildResult( oCtx )
 
-   // Guard methods - pure boolean
+   // Guard methods — pure boolean
    METHOD isValid( oCtx )
    METHOD isExhausted( oCtx )
 
