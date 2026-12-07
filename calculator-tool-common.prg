@@ -13,7 +13,7 @@
 /// transparently; GenerateText() returns only after the LLM emits its final
 /// text answer.
 ///
-/// No separate API key is required for CurrencyTool — the service i provided 
+/// No separate API key is required for CurrencyTool — the service is provided 
 /// by Alaska software for demonstrational purpose
 /// </summary>
 ///
@@ -33,7 +33,7 @@
 //   Calculate( a, op, b ) - basic four-operation arithmetic; returns a number.
 //   Percentage( base, pct ) - pct% of base; returns the percentage amount.
 //
-// Both return a plain Xbase++ number. AbstractToolClass:serializeResult()
+// Both return a plain Xbase++ number. AbstractTool:serializeResult()
 // converts it to a JSON number string that the LLM reads as a raw numeric value.
 //
 // abortOnError is left at the default (.F.) so that user errors (bad operator,
@@ -52,7 +52,7 @@
 /// <groups>tools</groups>
 /// </public>
 ///
-CLASS CalculatorTool FROM AbstractToolClass
+CLASS CalculatorTool FROM AbstractTool
 
    EXPORTED:
    CLASS METHOD onRegister()       // declare tool schema once per class
@@ -64,7 +64,7 @@ ENDCLASS
 
 
 /// <summary>
-/// Declare the two arithmetic tools. Called once by InitClass() — shared
+/// Declare the two arithmetic tools. Called once by InitClass() - shared
 /// across all instances of CalculatorTool via CLASS VAR toolDefs.
 /// </summary>
 ///
@@ -81,7 +81,7 @@ CLASS METHOD CalculatorTool:onRegister()
 
    ::addTool( "Percentage", ;
       "Calculate what pct% of base is and return that amount. " + ;
-      "Example: Percentage(base=8400, pct=19) returns 1596 — the 19% portion, not the total. " + ;
+      "Example: Percentage(base=8400, pct=19) returns 1596 - the 19% portion, not the total. " + ;
       "Add the result to the base yourself if you need the gross total.", ;
       ToolParam() ;
          :addNumber( "base", .T., "The base value to apply the percentage to" ) ;
@@ -91,7 +91,7 @@ RETURN Self
 
 
 METHOD CalculatorTool:init()
-   ::AbstractToolClass:init()     // abortOnError defaults to .F.
+   SUPER:init()     // abortOnError defaults to .F.
 RETURN Self
 
 
@@ -141,11 +141,11 @@ RETURN ( nBase * nPct ) / 100
 //                     rate, convertedAmount, lastUpdated }
 //
 // Both methods return a DataObject. SerializeResult() JSON-encodes it so the
-// LLM receives all fields in one structured block — rate, result, and the
+// LLM receives all fields in one structured block - rate, result, and the
 // timestamp of the last rate update all in one tool-result message.
 //
 // FetchUrl() is a protected helper that issues a plain HTTP GET. The
-// ExchangeRate-API free tier requires no separate auth header — the key
+// ExchangeRate-API free tier requires no separate auth header - the key
 // is part of the base URL.
 // ---------------------------------------------------------------------------
 
@@ -164,7 +164,7 @@ RETURN ( nBase * nPct ) / 100
 /// <groups>tools</groups>
 /// </public>
 ///
-CLASS CurrencyTool FROM AbstractToolClass
+CLASS CurrencyTool FROM AbstractTool
 
    EXPORTED:
    VAR apiBaseUrl
@@ -207,7 +207,7 @@ RETURN Self
 
 
 METHOD CurrencyTool:init()
-   ::AbstractToolClass:init()
+   SUPER:init()
    ::apiBaseUrl := "https://api1.alaska-software.net"
 RETURN Self
 

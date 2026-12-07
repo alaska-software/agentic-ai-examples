@@ -3,7 +3,7 @@
 /// <summary>
 /// Financial Calculator with Live Currency Conversion - driver.
 ///
-/// Demonstrates the AbstractToolClass pattern with two tool objects on a
+/// Demonstrates the AbstractTool pattern with two tool objects on a
 /// single PromptRunner:
 ///
 ///   CalculatorTool  exact arithmetic (four operations + percentage)

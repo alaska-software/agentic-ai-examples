@@ -208,7 +208,7 @@ CLASS SchemaContributor FROM PromptContributor
    VAR DataModel
 
    METHOD init( oDataModel )
-   METHOD contribution()
+   METHOD getContribution()
 
 ENDCLASS
 
@@ -217,7 +217,7 @@ METHOD SchemaContributor:init( oDataModel )
    ::DataModel := oDataModel
 RETURN Self
 
-METHOD SchemaContributor:contribution()
+METHOD SchemaContributor:getContribution()
 RETURN "Use only the following schema:" + CRLF + ;
        ::DataModel:schemaDescription() + CRLF + ;
        "The sql field must contain raw SQL only, with no markdown fences."

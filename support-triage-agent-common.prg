@@ -355,7 +355,7 @@ CLASS KnowledgeBaseContributor FROM PromptContributor
    VAR knowledgeBase
 
    METHOD init( cCategory, oKnowledgeBase )
-   METHOD contribution()
+   METHOD getContribution()
 
 ENDCLASS
 
@@ -365,7 +365,7 @@ METHOD KnowledgeBaseContributor:init( cCategory, oKnowledgeBase )
    ::knowledgeBase := oKnowledgeBase
 RETURN Self
 
-METHOD KnowledgeBaseContributor:contribution()
+METHOD KnowledgeBaseContributor:getContribution()
    LOCAL cCat := AllTrim( If( ::category == NIL, "general", ::category ) )
 RETURN "Ticket category: " + cCat + CRLF + ;
        "Relevant knowledge base guidance:" + CRLF + ;
